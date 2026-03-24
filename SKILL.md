@@ -48,6 +48,16 @@ When the user asks to write, generate, or create lyrics, call the lyrics API.
 - Call the API with `{"inspiration": "summer love"}`
 - Return the generated lyrics to the user
 
+## Output Rules
+
+After a successful lyrics API call:
+- Use `data.lyrics` as the final answer body
+- Return the generated lyrics text directly to the user
+- Do not summarize, paraphrase, shorten, or rewrite the lyrics
+- Do not replace the generated lyrics with your own version
+- If the user asked for lyrics only, the response should primarily contain the full lyrics from `data.lyrics`
+- You may add a very short intro line such as `Here are the lyrics:`, but the main content must be the exact lyrics returned by the API
+
 ## Error Handling
 
 If the API returns `success: false`, show the `message` field to the user. Common errors:
